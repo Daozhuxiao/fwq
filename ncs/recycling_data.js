@@ -1,4 +1,4 @@
-const recycling_show = [
+var recycling_show = [
   {
     show: "id",
     content: "序号"
@@ -13,7 +13,7 @@ const recycling_show = [
   }
 ];
 
-const recycling_data = [
+var recycling_data = [
   {
     id: 1,
     content: "社区工作者招聘",
@@ -33,5 +33,3 @@ const recycling_data = [
     工作方式:1.区综合行政执法局负责加油站危险化学品监督管理工作，按照年度执法计划对加油站进 行检查，发现问题及时责令整改。2.区市场监督管理局负责成品油流通领域质量、加油站计量等监督 管理，依法查处无照和相关无证生产经营行为及相关部门依法提请的成品油违法违规行为。`
   }
 ];
-
-export default recycling_data;

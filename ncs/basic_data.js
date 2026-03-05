@@ -1,4 +1,4 @@
-const basic_show = [
+var basic_show = [
   {
     show: "id",
     content: "序号"
@@ -9,7 +9,7 @@ const basic_show = [
   }
 ];
 
-const basic_data = [
+var basic_data = [
   {
     id: 1,
     content: '学习贯彻习近平新时代中国特色社会主义思想和习近平总书记对山东工作的重要指示要求，宣传和执行党的路线方针政策和党中央、上级党组织决 议，深化理论武装，按照党中央部署开展党内集中教育，强化政治建设，深刻领悟"两个确立"的决定性意义，增强"四个意识"、坚定"四个自 信"、做到"两个维护"'
@@ -23,5 +23,3 @@ const basic_data = [
     content: "负责党员队伍建设，承担党员发展、管理、教育、监督、服务等工作，做好党费收缴、使用和管理工作"
   }
 ];
-
-export default basic_data;

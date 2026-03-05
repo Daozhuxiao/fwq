@@ -1,4 +1,4 @@
-const cooperate_show = [
+var cooperate_show = [
   {
     show: "id",
     content: "序号"
@@ -21,7 +21,7 @@ const cooperate_show = [
   }
 ];
 
-const cooperate_data = [
+var cooperate_data = [
   {
     id: 1,
     content: "人民建议征集",
@@ -66,5 +66,3 @@ const cooperate_data = [
     town_duty: `1.负责食品摊点备案工作 。 2.结合日常巡查 ，发现食品小作 坊、小餐饮和食品摊点食品存在 安全隐患或者生产经营违法行为 的线索，及时上报区市场监督管 理局，并协助处理。`
   }
 ];
-
-export default cooperate_data;

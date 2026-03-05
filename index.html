@@ -152,37 +152,10 @@
     </div>
   </div>
 
-  <!-- 内联数据（兼容 IE，避免使用 ES 模块） -->
-  <script>
-    var basic_show = [
-      { show: "id", content: "序号" },
-      { show: "content", content: "事项名称" }
-    ];
-    var basic_data = [
-      { id: 1, content: '学习贯彻习近平新时代中国特色社会主义思想和习近平总书记对山东工作的重要指示要求，宣传和执行党的路线方针政策和党中央、上级党组织决 议，深化理论武装，按照党中央部署开展党内集中教育，强化政治建设，深刻领悟"两个确立"的决定性意义，增强"四个意识"、坚定"四个自 信"、做到"两个维护"' },
-      { id: 2, content: "负责街道党委自身建设及村(社区)党组织等隶属街道党委的党组织建设，严格执行民主集中制，落实党的工作制度、组织生活制度，指导下级党 组织换届，做好党建阵地管理、党务公开工作" },
-      { id: 3, content: "负责党员队伍建设，承担党员发展、管理、教育、监督、服务等工作，做好党费收缴、使用和管理工作" }
-    ];
-    var cooperate_show = [
-      { show: "id", content: "序号" },
-      { show: "content", content: "事项名称" },
-      { show: "county", content: "对应上级部门" },
-      { show: "county_duty", content: "上级部门职责" },
-      { show: "town_duty", content: "乡镇(镇街)配合职责" }
-    ];
-    var cooperate_data = [
-      { id: 1, content: "人民建议征集", county: "区工委政法委", county_duty: "1.建立人民建议征集工作协调机制 ，定期研究解决人民建议征集工作 重大问题。\n2.建立征求、收集、筛选、反馈、承办、留存等全流程的征集办理闭 环体系，主动征集人民建议。\n3.统筹协调处理跨层级 、跨区域的人民建议 。\n4.梳理总结事关民生 、长治久安和经济社会发展重大事项的高质量建 议，为区工委、管委提供决策参考 。", town_duty: "负责辖区人民建议的征集 、筛选 、承办、反馈、留存，梳理总结 高质量建议并向区工委政法委报告。" }
-    ];
-    var recycling_show = [
-      { show: "id", content: "序号" },
-      { show: "content", content: "事项名称" },
-      { show: "method", content: "承接部门及工作方式" }
-    ];
-    var recycling_data = [
-      { id: 1, content: "社区工作者招聘", method: "承接部门:区工委政法委(社会工作科)、区工委党群工作部(组织科)、区人力资源和社会保障局 (人力资源科、劳动就业科) 工作方式:区工委政法委会同区工委党群工作部、区人力资源和社会保障局等部门面向社会公开招录 社区工作者。" },
-      { id: 2, content: "对违规领取残疾人两项补贴的追缴", method: "承接部门:区人力资源和社会保障局挂区民政局牌子(民政科) 工作方式:1.通过数据比对、群众举报等途径，发现违规领取残疾人两项补贴的线索，开展调查核实 。2.督促劝导违规领取残疾人两项补贴人员主动退还补贴;对恶意骗领残疾人两项补贴的，依法依规 通过司法途径解决。" }
-    ];
-  </script>
+  <!-- 从 ncs 文件夹加载数据 -->
+  <script src="ncs/basic_data.js"></script>
+  <script src="ncs/cooperate_data.js"></script>
+  <script src="ncs/recycling_data.js"></script>
   <script>
     (function() {
       var keywordEl = document.getElementById('keyword');

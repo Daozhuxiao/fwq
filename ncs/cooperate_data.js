@@ -1,4 +1,4 @@
-var cooperate_show = [
+var ncs_cooperate_show = [
   {
     show: "id",
     content: "序号"
@@ -21,7 +21,7 @@ var cooperate_show = [
   }
 ];
 
-var cooperate_data = [
+var ncs_cooperate_data = [
   {
     id: 1,
     content: "人民建议征集",

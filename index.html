@@ -99,6 +99,25 @@
       font-size: 18px;
       cursor: pointer;
     }
+    .street-select-wrap {
+      margin-bottom: 16px;
+    }
+    .street-select-wrap label {
+      display: block;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    .street-select-wrap select {
+      font-size: 18px;
+      padding: 8px 12px;
+      border: 1px solid #999;
+      width: 100%;
+      max-width: 200px;
+      background: #fff;
+      cursor: pointer;
+    }
     .radio-group input {
       margin-right: 10px;
       width: 18px;
@@ -151,7 +170,14 @@
   <div class="bottom-row">
     <!-- 左侧：单选 -->
     <div class="section section-left bottom-left">
-      <div class="section-title">数据类型</div>
+      <div class="street-select-wrap">
+        <label for="streetType">街道</label>
+        <select id="streetType">
+          <option value="ncs" selected>南长山</option>
+          <option value="dqd">大钦岛</option>
+        </select>
+      </div>
+      <div class="section-title">清单类型</div>
       <div class="radio-group">
         <label>
           <input type="radio" name="dataType" value="basic" checked /> 基本履职
@@ -173,18 +199,27 @@
   </div>
   </div>
 
-  <!-- 从 ncs 文件夹加载数据 -->
+  <!-- 南长山(ncs) 与 大钦岛(dqd) 数据 -->
   <script src="ncs/basic_data.js"></script>
   <script src="ncs/cooperate_data.js"></script>
   <script src="ncs/recycling_data.js"></script>
+  <script src="dqd/basic_data.js"></script>
+  <script src="dqd/cooperate_data.js"></script>
+  <script src="dqd/recycling_data.js"></script>
   <script>
     (function() {
       var keywordEl = document.getElementById('keyword');
       var searchBtn = document.getElementById('searchBtn');
       var resultArea = document.getElementById('resultArea');
       var radios = document.getElementsByName('dataType');
+      var streetSelect = document.getElementById('streetType');
+
+      function getStreetPrefix() {
+        return streetSelect.value;
+      }
 
       function getCurrentData() {
+        var prefix = getStreetPrefix();
         var type = 'basic';
         for (var i = 0; i < radios.length; i++) {
           if (radios[i].checked) {
@@ -192,12 +227,18 @@
             break;
           }
         }
-        if (type === 'basic') return basic_data;
-        if (type === 'cooperate') return cooperate_data;
-        return recycling_data;
+        if (prefix === 'ncs') {
+          if (type === 'basic') return ncs_basic_data;
+          if (type === 'cooperate') return ncs_cooperate_data;
+          return ncs_recycling_data;
+        }
+        if (type === 'basic') return dqd_basic_data;
+        if (type === 'cooperate') return dqd_cooperate_data;
+        return dqd_recycling_data;
       }
 
       function getCurrentShow() {
+        var prefix = getStreetPrefix();
         var type = 'basic';
         for (var i = 0; i < radios.length; i++) {
           if (radios[i].checked) {
@@ -205,9 +246,14 @@
             break;
           }
         }
-        if (type === 'basic') return basic_show;
-        if (type === 'cooperate') return cooperate_show;
-        return recycling_show;
+        if (prefix === 'ncs') {
+          if (type === 'basic') return ncs_basic_show;
+          if (type === 'cooperate') return ncs_cooperate_show;
+          return ncs_recycling_show;
+        }
+        if (type === 'basic') return dqd_basic_show;
+        if (type === 'cooperate') return dqd_cooperate_show;
+        return dqd_recycling_show;
       }
 
       function renderResult(list, highlightKw) {
@@ -274,6 +320,12 @@
       function onRadioChange() {
         onInput();
       }
+
+      function onStreetChange() {
+        onInput();
+      }
+
+      streetSelect.onchange = onStreetChange;
 
       searchBtn.onclick = function() {
         var kw = keywordEl.value.replace(/^\s+|\s+$/g, '');

@@ -1,4 +1,4 @@
-var cooperate_show = [
+var dqd_cooperate_show = [
   {
     show: "id",
     content: "序号"
@@ -21,7 +21,7 @@ var cooperate_show = [
   }
 ];
 
-var cooperate_data = [
+var dqd_cooperate_data = [
   {
     id: 19,
     content: "计划生育补贴、奖励等 资金发放",

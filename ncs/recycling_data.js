@@ -1,4 +1,4 @@
-var recycling_show = [
+var ncs_recycling_show = [
   {
     show: "id",
     content: "序号"
@@ -13,7 +13,7 @@ var recycling_show = [
   }
 ];
 
-var recycling_data = [
+var ncs_recycling_data = [
   {
     id: 1,
     content: "社区工作者招聘",

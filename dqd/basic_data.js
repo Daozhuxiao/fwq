@@ -1,4 +1,4 @@
-var basic_show = [
+var dqd_basic_show = [
   {
     show: "id",
     content: "序号"
@@ -9,7 +9,7 @@ var basic_show = [
   }
 ];
 
-var basic_data = [
+var dqd_basic_data = [
   {
     id: 7,
     content: '负责村(社区)干部队伍建设，做好教育、培训、选拔、考核、监督等工作'

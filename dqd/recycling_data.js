@@ -1,4 +1,4 @@
-var recycling_show = [
+var dqd_recycling_show = [
   {
     show: "id",
     content: "序号"
@@ -13,7 +13,7 @@ var recycling_show = [
   }
 ];
 
-var recycling_data = [
+var dqd_recycling_data = [
   {
     id: 51,
     content: "开展工贸行业安全生产诊断定级工作",

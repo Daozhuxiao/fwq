@@ -45,11 +45,11 @@
     .section-right {
       background: #fff8e8;
       border-color: #e8d8b0;
-      height: calc(100vh - 260px);
-      max-height: calc(100vh - 260px);
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
+      flex: 1 1 0;
+      min-height: 0;
     }
     .section-title {
       font-size: 20px;
@@ -83,6 +83,12 @@
       display: flex;
       width: 100%;
       margin-top: 0;
+      margin-bottom: 0;
+      flex: 1 1 0;
+      min-height: 0;
+    }
+    .bottom-row .section {
+      margin-bottom: 0;
     }
     .bottom-left {
       flex-shrink: 0;
@@ -92,6 +98,9 @@
     .bottom-right {
       flex: 1 1 0;
       min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
     }
     .radio-group label {
       display: block;
@@ -153,16 +162,86 @@
       font-size: 18px;
       padding: 20px;
     }
+
+    /* 手机端：左右改为上下堆叠，结果区占满宽度 */
+    @media (max-width: 768px) {
+      .section-top-title {
+        display: none;
+      }
+      body {
+        padding: 12px;
+        font-size: 16px;
+      }
+      .section {
+        margin-bottom: 12px;
+        padding: 12px;
+      }
+      .section-title {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+      .search-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .search-row input {
+        flex: 1 1 100%;
+        max-width: none;
+        font-size: 16px;
+      }
+      .search-row button {
+        flex: 1 1 auto;
+        margin-left: 0;
+        font-size: 16px;
+      }
+      .bottom-row {
+        flex-direction: column;
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .bottom-left {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 12px;
+        flex-shrink: 0;
+      }
+      .bottom-right {
+        flex: 0 0 auto;
+        min-height: 0;
+      }
+      .section-right {
+        height: auto;
+        max-height: none;
+        flex: none;
+        min-height: 0;
+        overflow-y: visible;
+      }
+      .street-select-wrap select {
+        max-width: none;
+      }
+      .radio-group label {
+        font-size: 16px;
+      }
+      .result-item {
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      .no-result {
+        font-size: 16px;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="page-wrap">
   <!-- 顶部：搜索区 -->
   <div class="section section-top">
-    <div class="section-title">搜索</div>
+    <div class="section-title section-top-title">搜索</div>
     <div class="search-row">
       <input type="text" id="keyword" placeholder="请输入关键词" />
-      <button type="button" id="searchBtn">搜索</button>
     </div>
   </div>
 
@@ -203,7 +282,6 @@
   <script>
     (function() {
       var keywordEl = document.getElementById('keyword');
-      var searchBtn = document.getElementById('searchBtn');
       var resultArea = document.getElementById('resultArea');
       var radios = document.getElementsByName('dataType');
       var streetSelect = document.getElementById('streetType');
@@ -360,15 +438,6 @@
       }
 
       streetSelect.onchange = onStreetChange;
-
-      searchBtn.onclick = function() {
-        var kw = keywordEl.value.replace(/^\s+|\s+$/g, '');
-        if (kw === '') {
-          doSearch(true);
-        } else {
-          doSearch(false);
-        }
-      };
 
       keywordEl.oninput = onInput;
       keywordEl.onkeyup = onInput;

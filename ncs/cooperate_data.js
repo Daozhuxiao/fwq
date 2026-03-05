@@ -1,3 +1,26 @@
+const cooperate_show = [
+  {
+    show: "id",
+    content: "序号"
+  },
+  {
+    show: "content",
+    content: "事项名称"
+  },
+  {
+    show: "county",
+    content: "对应上级部门"
+  },
+  {
+    show: "county_duty",
+    content: "上级部门职责"
+  },
+  {
+    show: "town_duty",
+    content: "乡镇(镇街)配合职责"
+  }
+];
+
 const cooperate_data = [
   {
     id: 1,

@@ -96,16 +96,19 @@
       background: #fff;
       border-left: 4px solid #4a90d9;
     }
-    .result-item .item-content {
-      margin-bottom: 8px;
+    .result-item .result-field {
+      margin-bottom: 10px;
     }
-    .result-item .item-extra {
-      font-size: 16px;
-      color: #555;
-      margin-top: 8px;
+    .result-item .result-field:last-child {
+      margin-bottom: 0;
     }
-    .result-item .item-extra p {
-      margin: 5px 0;
+    .result-item .result-label {
+      font-weight: bold;
+      color: #333;
+      margin-right: 4px;
+    }
+    .result-item .result-value {
+      color: #333;
     }
     .no-result {
       color: #666;
@@ -151,13 +154,29 @@
 
   <!-- 内联数据（兼容 IE，避免使用 ES 模块） -->
   <script>
+    var basic_show = [
+      { show: "id", content: "序号" },
+      { show: "content", content: "事项名称" }
+    ];
     var basic_data = [
       { id: 1, content: '学习贯彻习近平新时代中国特色社会主义思想和习近平总书记对山东工作的重要指示要求，宣传和执行党的路线方针政策和党中央、上级党组织决 议，深化理论武装，按照党中央部署开展党内集中教育，强化政治建设，深刻领悟"两个确立"的决定性意义，增强"四个意识"、坚定"四个自 信"、做到"两个维护"' },
       { id: 2, content: "负责街道党委自身建设及村(社区)党组织等隶属街道党委的党组织建设，严格执行民主集中制，落实党的工作制度、组织生活制度，指导下级党 组织换届，做好党建阵地管理、党务公开工作" },
       { id: 3, content: "负责党员队伍建设，承担党员发展、管理、教育、监督、服务等工作，做好党费收缴、使用和管理工作" }
     ];
+    var cooperate_show = [
+      { show: "id", content: "序号" },
+      { show: "content", content: "事项名称" },
+      { show: "county", content: "对应上级部门" },
+      { show: "county_duty", content: "上级部门职责" },
+      { show: "town_duty", content: "乡镇(镇街)配合职责" }
+    ];
     var cooperate_data = [
       { id: 1, content: "人民建议征集", county: "区工委政法委", county_duty: "1.建立人民建议征集工作协调机制 ，定期研究解决人民建议征集工作 重大问题。\n2.建立征求、收集、筛选、反馈、承办、留存等全流程的征集办理闭 环体系，主动征集人民建议。\n3.统筹协调处理跨层级 、跨区域的人民建议 。\n4.梳理总结事关民生 、长治久安和经济社会发展重大事项的高质量建 议，为区工委、管委提供决策参考 。", town_duty: "负责辖区人民建议的征集 、筛选 、承办、反馈、留存，梳理总结 高质量建议并向区工委政法委报告。" }
+    ];
+    var recycling_show = [
+      { show: "id", content: "序号" },
+      { show: "content", content: "事项名称" },
+      { show: "method", content: "承接部门及工作方式" }
     ];
     var recycling_data = [
       { id: 1, content: "社区工作者招聘", method: "承接部门:区工委政法委(社会工作科)、区工委党群工作部(组织科)、区人力资源和社会保障局 (人力资源科、劳动就业科) 工作方式:区工委政法委会同区工委党群工作部、区人力资源和社会保障局等部门面向社会公开招录 社区工作者。" },
@@ -184,32 +203,36 @@
         return recycling_data;
       }
 
-      function renderResult(list) {
-        if (!list || list.length === 0) {
-          resultArea.innerHTML = '<div class="no-result">暂无匹配结果</div>';
-          return;
-        }
-        var type = '';
+      function getCurrentShow() {
+        var type = 'basic';
         for (var i = 0; i < radios.length; i++) {
           if (radios[i].checked) {
             type = radios[i].value;
             break;
           }
         }
+        if (type === 'basic') return basic_show;
+        if (type === 'cooperate') return cooperate_show;
+        return recycling_show;
+      }
+
+      function renderResult(list) {
+        if (!list || list.length === 0) {
+          resultArea.innerHTML = '<div class="no-result">暂无匹配结果</div>';
+          return;
+        }
+        var showConfig = getCurrentShow();
         var html = '';
         for (var i = 0; i < list.length; i++) {
           var item = list[i];
           html += '<div class="result-item">';
-          html += '<div class="item-content">' + escapeHtml(item.content) + '</div>';
-          if (type === 'cooperate' && (item.county_duty || item.town_duty)) {
-            html += '<div class="item-extra">';
-            if (item.county) html += '<p><strong>部门：</strong>' + escapeHtml(item.county) + '</p>';
-            if (item.county_duty) html += '<p><strong>区级职责：</strong></p><p>' + escapeHtml(item.county_duty).replace(/\n/g, '<br>') + '</p>';
-            if (item.town_duty) html += '<p><strong>镇街职责：</strong>' + escapeHtml(item.town_duty) + '</p>';
-            html += '</div>';
-          }
-          if (type === 'recycling' && item.method) {
-            html += '<div class="item-extra"><p><strong>方式：</strong></p><p>' + escapeHtml(item.method).replace(/\n/g, '<br>') + '</p></div>';
+          for (var j = 0; j < showConfig.length; j++) {
+            var cfg = showConfig[j];
+            var val = item[cfg.show];
+            if (val === undefined || val === null) val = '';
+            if (typeof val !== 'string') val = String(val);
+            val = escapeHtml(val).replace(/\n/g, '<br>');
+            html += '<div class="result-field"><span class="result-label">' + escapeHtml(cfg.content) + '：</span><span class="result-value">' + val + '</span></div>';
           }
           html += '</div>';
         }

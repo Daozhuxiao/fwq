@@ -1,3 +1,18 @@
+const recycling_show = [
+  {
+    show: "id",
+    content: "序号"
+  },
+  {
+    show: "content",
+    content: "事项名称"
+  },
+  {
+    show: "method",
+    content: "承接部门及工作方式"
+  }
+];
+
 const recycling_data = [
   {
     id: 1,

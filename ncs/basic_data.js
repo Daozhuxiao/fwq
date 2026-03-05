@@ -1,3 +1,14 @@
+const basic_show = [
+  {
+    show: "id",
+    content: "序号"
+  },
+  {
+    show: "content",
+    content: "事项名称"
+  }
+];
+
 const basic_data = [
   {
     id: 1,

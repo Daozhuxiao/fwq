@@ -125,6 +125,10 @@
     .result-item .result-value {
       color: #333;
     }
+    .result-highlight {
+      color: #c00;
+      font-weight: bold;
+    }
     .no-result {
       color: #666;
       font-size: 18px;
@@ -206,13 +210,14 @@
         return recycling_show;
       }
 
-      function renderResult(list) {
+      function renderResult(list, highlightKw) {
         if (!list || list.length === 0) {
           resultArea.innerHTML = '<div class="no-result">暂无匹配结果</div>';
           return;
         }
         var showConfig = getCurrentShow();
         var html = '';
+        var escapedKw = highlightKw ? escapeHtml(highlightKw) : '';
         for (var i = 0; i < list.length; i++) {
           var item = list[i];
           html += '<div class="result-item">';
@@ -222,6 +227,9 @@
             if (val === undefined || val === null) val = '';
             if (typeof val !== 'string') val = String(val);
             val = escapeHtml(val).replace(/\n/g, '<br>');
+            if (escapedKw && cfg.show === 'content' && val.indexOf(escapedKw) !== -1) {
+              val = val.split(escapedKw).join('<span class="result-highlight">' + escapedKw + '</span>');
+            }
             html += '<div class="result-field"><span class="result-label">' + escapeHtml(cfg.content) + '：</span><span class="result-value">' + val + '</span></div>';
           }
           html += '</div>';
@@ -242,6 +250,7 @@
         var list;
         if (showAll || kw === '') {
           list = data;
+          renderResult(list, '');
         } else {
           list = [];
           for (var i = 0; i < data.length; i++) {
@@ -249,8 +258,8 @@
               list.push(data[i]);
             }
           }
+          renderResult(list, kw);
         }
-        renderResult(list);
       }
 
       function onInput() {
@@ -258,15 +267,12 @@
         if (kw !== '') {
           doSearch(false);
         } else {
-          resultArea.innerHTML = '<div class="no-result">请输入关键词进行查询，或点击“搜索”显示当前类型全部内容</div>';
+          doSearch(true);
         }
       }
 
       function onRadioChange() {
         onInput();
-        if (keywordEl.value.replace(/^\s+|\s+$/g, '') === '') {
-          resultArea.innerHTML = '<div class="no-result">请输入关键词进行查询，或点击“搜索”显示当前类型全部内容</div>';
-        }
       }
 
       searchBtn.onclick = function() {
@@ -284,7 +290,7 @@
         radios[i].onchange = onRadioChange;
       }
 
-      resultArea.innerHTML = '<div class="no-result">请输入关键词进行查询，或点击“搜索”显示当前类型全部内容</div>';
+      doSearch(true);
     })();
   </script>
 </body>

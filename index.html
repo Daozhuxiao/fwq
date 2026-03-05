@@ -199,13 +199,7 @@
   </div>
   </div>
 
-  <!-- 南长山(ncs) 与 大钦岛(dqd) 数据 -->
-  <script src="ncs/basic_data.js"></script>
-  <script src="ncs/cooperate_data.js"></script>
-  <script src="ncs/recycling_data.js"></script>
-  <script src="dqd/basic_data.js"></script>
-  <script src="dqd/cooperate_data.js"></script>
-  <script src="dqd/recycling_data.js"></script>
+  <!-- 街道数据改为按需加载，仅加载当前选中街道，避免 12 个街道时内存与首屏压力 -->
   <script>
     (function() {
       var keywordEl = document.getElementById('keyword');
@@ -214,12 +208,47 @@
       var radios = document.getElementsByName('dataType');
       var streetSelect = document.getElementById('streetType');
 
+      // 各街道数据文件路径（未来新增街道在此追加即可）
+      var STREET_FILES = {
+        ncs: { basic: 'ncs/basic_data.js', cooperate: 'ncs/cooperate_data.js', recycling: 'ncs/recycling_data.js' },
+        dqd: { basic: 'dqd/basic_data.js', cooperate: 'dqd/cooperate_data.js', recycling: 'dqd/recycling_data.js' }
+      };
+
+      function isStreetLoaded(prefix) {
+        return typeof window[prefix + '_basic_data'] !== 'undefined';
+      }
+
+      function loadStreetData(prefix, callback) {
+        var files = STREET_FILES[prefix];
+        if (!files) {
+          if (callback) callback();
+          return;
+        }
+        if (isStreetLoaded(prefix)) {
+          if (callback) callback();
+          return;
+        }
+        var pending = 3;
+        function done() {
+          pending--;
+          if (pending === 0 && callback) callback();
+        }
+        ['basic', 'cooperate', 'recycling'].forEach(function(type) {
+          var script = document.createElement('script');
+          script.src = files[type];
+          script.onload = done;
+          script.onerror = done;
+          document.head.appendChild(script);
+        });
+      }
+
       function getStreetPrefix() {
         return streetSelect.value;
       }
 
       function getCurrentData() {
         var prefix = getStreetPrefix();
+        if (!isStreetLoaded(prefix)) return [];
         var type = 'basic';
         for (var i = 0; i < radios.length; i++) {
           if (radios[i].checked) {
@@ -239,6 +268,7 @@
 
       function getCurrentShow() {
         var prefix = getStreetPrefix();
+        if (!isStreetLoaded(prefix)) return [];
         var type = 'basic';
         for (var i = 0; i < radios.length; i++) {
           if (radios[i].checked) {
@@ -322,7 +352,11 @@
       }
 
       function onStreetChange() {
-        onInput();
+        var prefix = getStreetPrefix();
+        resultArea.innerHTML = '<div class="no-result">加载中...</div>';
+        loadStreetData(prefix, function() {
+          onInput();
+        });
       }
 
       streetSelect.onchange = onStreetChange;
@@ -342,7 +376,11 @@
         radios[i].onchange = onRadioChange;
       }
 
-      doSearch(true);
+      // 仅加载当前选中街道的数据，再渲染；避免一次性加载全部街道导致内存与首屏压力
+      resultArea.innerHTML = '<div class="no-result">加载中...</div>';
+      loadStreetData(streetSelect.value, function() {
+        doSearch(true);
+      });
     })();
   </script>
 </body>

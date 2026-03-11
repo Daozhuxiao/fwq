@@ -393,7 +393,7 @@
             if (val === undefined || val === null) val = '';
             if (typeof val !== 'string') val = String(val);
             val = escapeHtml(val).replace(/\n/g, '<br>');
-            if (escapedKw && key === 'content' && val.indexOf(escapedKw) !== -1) {
+            if (escapedKw && key === 'matter_name' && val.indexOf(escapedKw) !== -1) {
               val = val.split(escapedKw).join('<span class="result-highlight">' + escapedKw + '</span>');
             }
             var label = (mapping && mapping[key]) ? mapping[key] : key;
@@ -421,7 +421,7 @@
         } else {
           list = [];
           for (var i = 0; i < data.length; i++) {
-            if (data[i].content && data[i].content.indexOf(kw) !== -1) {
+            if (data[i].matter_name && data[i].matter_name.indexOf(kw) !== -1) {
               list.push(data[i]);
             }
           }

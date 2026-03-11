@@ -1,13 +1,7 @@
-var dqd_basic_show = [
-  {
-    show: "id",
-    content: "序号"
-  },
-  {
-    show: "content",
-    content: "事项名称"
-  }
-];
+var dqd_basic_mapping = {
+  id: "序号",
+  content: "事项名称"
+};
 
 var dqd_basic_data = [
   {

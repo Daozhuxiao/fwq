@@ -344,9 +344,9 @@
         return dqd_recycling_data;
       }
 
-      function getCurrentShow() {
+      function getCurrentMapping() {
         var prefix = getStreetPrefix();
-        if (!isStreetLoaded(prefix)) return [];
+        if (!isStreetLoaded(prefix)) return {};
         var type = 'basic';
         for (var i = 0; i < radios.length; i++) {
           if (radios[i].checked) {
@@ -355,13 +355,13 @@
           }
         }
         if (prefix === 'ncs') {
-          if (type === 'basic') return ncs_basic_show;
-          if (type === 'cooperate') return ncs_cooperate_show;
-          return ncs_recycling_show;
+          if (type === 'basic') return ncs_basic_mapping || {};
+          if (type === 'cooperate') return ncs_cooperate_mapping || {};
+          return ncs_recycling_mapping || {};
         }
-        if (type === 'basic') return dqd_basic_show;
-        if (type === 'cooperate') return dqd_cooperate_show;
-        return dqd_recycling_show;
+        if (type === 'basic') return dqd_basic_mapping || {};
+        if (type === 'cooperate') return dqd_cooperate_mapping || {};
+        return dqd_recycling_mapping || {};
       }
 
       function renderResult(list, highlightKw) {
@@ -369,22 +369,35 @@
           resultArea.innerHTML = '<div class="no-result">暂无匹配结果</div>';
           return;
         }
-        var showConfig = getCurrentShow();
+        var mapping = getCurrentMapping();
         var html = '';
         var escapedKw = highlightKw ? escapeHtml(highlightKw) : '';
         for (var i = 0; i < list.length; i++) {
           var item = list[i];
           html += '<div class="result-item">';
-          for (var j = 0; j < showConfig.length; j++) {
-            var cfg = showConfig[j];
-            var val = item[cfg.show];
+          var mappingKeys = mapping ? Object.keys(mapping) : [];
+          var keys = [];
+          for (var mk = 0; mk < mappingKeys.length; mk++) {
+            if (Object.prototype.hasOwnProperty.call(item, mappingKeys[mk])) {
+              keys.push(mappingKeys[mk]);
+            }
+          }
+          var itemKeys = Object.keys(item);
+          for (var ik = 0; ik < itemKeys.length; ik++) {
+            if (keys.indexOf(itemKeys[ik]) === -1) keys.push(itemKeys[ik]);
+          }
+
+          for (var j = 0; j < keys.length; j++) {
+            var key = keys[j];
+            var val = item[key];
             if (val === undefined || val === null) val = '';
             if (typeof val !== 'string') val = String(val);
             val = escapeHtml(val).replace(/\n/g, '<br>');
-            if (escapedKw && cfg.show === 'content' && val.indexOf(escapedKw) !== -1) {
+            if (escapedKw && key === 'content' && val.indexOf(escapedKw) !== -1) {
               val = val.split(escapedKw).join('<span class="result-highlight">' + escapedKw + '</span>');
             }
-            html += '<div class="result-field"><span class="result-label">' + escapeHtml(cfg.content) + '：</span><span class="result-value">' + val + '</span></div>';
+            var label = (mapping && mapping[key]) ? mapping[key] : key;
+            html += '<div class="result-field"><span class="result-label">' + escapeHtml(String(label)) + '：</span><span class="result-value">' + val + '</span></div>';
           }
           html += '</div>';
         }

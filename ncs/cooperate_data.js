@@ -1,25 +1,10 @@
-var ncs_cooperate_show = [
-  {
-    show: "id",
-    content: "序号"
-  },
-  {
-    show: "content",
-    content: "事项名称"
-  },
-  {
-    show: "county",
-    content: "对应上级部门"
-  },
-  {
-    show: "county_duty",
-    content: "上级部门职责"
-  },
-  {
-    show: "town_duty",
-    content: "乡镇(镇街)配合职责"
-  }
-];
+var ncs_cooperate_mapping = {
+  id: "序号",
+  content: "事项名称",
+  county: "对应上级部门",
+  county_duty: "上级部门职责",
+  town_duty: "乡镇(镇街)配合职责"
+};
 
 var ncs_cooperate_data = [
   {

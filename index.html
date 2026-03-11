@@ -376,6 +376,36 @@
         return dqd_recycling_mapping || {};
       }
 
+      function itemMatchesKeyword(item, kw) {
+        if (!kw) return true;
+        var keys = Object.keys(item);
+        for (var i = 0; i < keys.length; i++) {
+          var key = keys[i];
+          var val = item[key];
+          if (val === undefined || val === null) continue;
+          if (key === 'people_list' && Array.isArray(val)) {
+            for (var p = 0; p < val.length; p++) {
+              var entry = val[p];
+              if (entry !== null && typeof entry === 'object' && !Array.isArray(entry)) {
+                if (itemMatchesKeyword(entry, kw)) return true;
+              } else if (String(entry).indexOf(kw) !== -1) {
+                return true;
+              }
+            }
+          } else if (typeof val === 'string' && val.indexOf(kw) !== -1) {
+            return true;
+          } else if (typeof val !== 'object' && String(val).indexOf(kw) !== -1) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function applyHighlight(str, escapedKw) {
+        if (!escapedKw || str.indexOf(escapedKw) === -1) return str;
+        return str.split(escapedKw).join('<span class="result-highlight">' + escapedKw + '</span>');
+      }
+
       function renderResult(list, highlightKw) {
         if (!list || list.length === 0) {
           resultArea.innerHTML = '<div class="no-result">暂无匹配结果</div>';
@@ -419,10 +449,10 @@
                     if (typeof ekVal !== 'string') ekVal = String(ekVal);
                     ekVal = escapeHtml(ekVal).replace(/\n/g, '<br>');
                     var ekLabel = (mapping && mapping[ekKey]) ? mapping[ekKey] : ekKey;
-                    valHtml += '<div class="result-field"><span class="result-label">' + escapeHtml(String(ekLabel)) + '：</span><span class="result-value">' + ekVal + '</span></div>';
+                    valHtml += '<div class="result-field"><span class="result-label">' + escapeHtml(String(ekLabel)) + '：</span><span class="result-value">' + applyHighlight(ekVal, escapedKw) + '</span></div>';
                   }
                 } else {
-                  valHtml += escapeHtml(String(entry)).replace(/\n/g, '<br>');
+                  valHtml += applyHighlight(escapeHtml(String(entry)).replace(/\n/g, '<br>'), escapedKw);
                 }
                 valHtml += '</li>';
               }
@@ -430,9 +460,7 @@
             } else {
               if (typeof val !== 'string') val = String(val);
               valHtml = escapeHtml(val).replace(/\n/g, '<br>');
-              if (escapedKw && key === 'matter_name' && valHtml.indexOf(escapedKw) !== -1) {
-                valHtml = valHtml.split(escapedKw).join('<span class="result-highlight">' + escapedKw + '</span>');
-              }
+              valHtml = applyHighlight(valHtml, escapedKw);
             }
             html += '<div class="result-field"><span class="result-label">' + escapeHtml(String(label)) + '：</span><span class="result-value">' + valHtml + '</span></div>';
           }
@@ -458,9 +486,7 @@
         } else {
           list = [];
           for (var i = 0; i < data.length; i++) {
-            if (data[i].matter_name && data[i].matter_name.indexOf(kw) !== -1) {
-              list.push(data[i]);
-            }
+            if (itemMatchesKeyword(data[i], kw)) list.push(data[i]);
           }
           renderResult(list, kw);
         }

@@ -157,6 +157,18 @@
       color: #c00;
       font-weight: bold;
     }
+    .people-list {
+      margin: 8px 0 0 0;
+      padding-left: 20px;
+      list-style-type: disc;
+    }
+    .people-list-item {
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+    .people-list-item:last-child {
+      margin-bottom: 0;
+    }
     .no-result {
       color: #666;
       font-size: 18px;
@@ -391,13 +403,38 @@
             var key = keys[j];
             var val = item[key];
             if (val === undefined || val === null) val = '';
-            if (typeof val !== 'string') val = String(val);
-            val = escapeHtml(val).replace(/\n/g, '<br>');
-            if (escapedKw && key === 'matter_name' && val.indexOf(escapedKw) !== -1) {
-              val = val.split(escapedKw).join('<span class="result-highlight">' + escapedKw + '</span>');
-            }
             var label = (mapping && mapping[key]) ? mapping[key] : key;
-            html += '<div class="result-field"><span class="result-label">' + escapeHtml(String(label)) + '：</span><span class="result-value">' + val + '</span></div>';
+            var valHtml = '';
+            if (key === 'people_list' && Array.isArray(val) && val.length > 0) {
+              valHtml = '<ul class="people-list">';
+              for (var pi = 0; pi < val.length; pi++) {
+                var entry = val[pi];
+                valHtml += '<li class="people-list-item">';
+                if (entry !== null && typeof entry === 'object' && !Array.isArray(entry)) {
+                  var entryKeys = Object.keys(entry);
+                  for (var ek = 0; ek < entryKeys.length; ek++) {
+                    var ekKey = entryKeys[ek];
+                    var ekVal = entry[ekKey];
+                    if (ekVal === undefined || ekVal === null) ekVal = '';
+                    if (typeof ekVal !== 'string') ekVal = String(ekVal);
+                    ekVal = escapeHtml(ekVal).replace(/\n/g, '<br>');
+                    var ekLabel = (mapping && mapping[ekKey]) ? mapping[ekKey] : ekKey;
+                    valHtml += '<div class="result-field"><span class="result-label">' + escapeHtml(String(ekLabel)) + '：</span><span class="result-value">' + ekVal + '</span></div>';
+                  }
+                } else {
+                  valHtml += escapeHtml(String(entry)).replace(/\n/g, '<br>');
+                }
+                valHtml += '</li>';
+              }
+              valHtml += '</ul>';
+            } else {
+              if (typeof val !== 'string') val = String(val);
+              valHtml = escapeHtml(val).replace(/\n/g, '<br>');
+              if (escapedKw && key === 'matter_name' && valHtml.indexOf(escapedKw) !== -1) {
+                valHtml = valHtml.split(escapedKw).join('<span class="result-highlight">' + escapedKw + '</span>');
+              }
+            }
+            html += '<div class="result-field"><span class="result-label">' + escapeHtml(String(label)) + '：</span><span class="result-value">' + valHtml + '</span></div>';
           }
           html += '</div>';
         }
